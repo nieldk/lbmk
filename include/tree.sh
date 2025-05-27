@@ -117,8 +117,7 @@ handle_defconfig()
 		[ "$_f" = "-d" ] || defconfig="$y"
 
 		[ -n "$mode" ] || check_defconfig || continue
-		handle_makefile
-		[ -n "$mode" ] || $dry copy_elf
+		handle_makefile && [ -z "$mode" ] && $dry copy_elf; :
 	done; :
 }
 
