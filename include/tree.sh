@@ -74,9 +74,7 @@ build_project()
 	[ ! -f "$listfile" ] || $dry elfcheck || return 0
 
 	[ "$mode" = "distclean" ] && mode="clean"
-	run_make_command || return 0
-
-	[ -n "$mode" ] || $dry copy_elf; :
+	run_make_command && [ -z "$mode" ] && $dry copy_elf; :
 }
 
 build_targets()
