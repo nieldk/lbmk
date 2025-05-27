@@ -19,8 +19,7 @@ release()
 	done
 
 	reldest="$reldir/$version"
-	[ -e "$reldest" ] && \
-	    err "already exists: \"$reldest\""
+	[ -e "$reldest" ] && err "already exists: \"$reldest\""
 
 	vdir="$XBMK_CACHE/relpwd/${xbtmp##*/}/$version"
 	rsrc="$vdir/${relname}_src"
