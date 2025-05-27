@@ -58,12 +58,10 @@ check_release()
 	[ -z "$archivename" ] && err "Can't determine archive name"
 
 	case "$archivename" in
-	*_src.tar.xz)
-		err "'$archive' is a src archive, silly!" ;;
+	*_src.tar.xz) err "'$archive' is a src archive, silly!" ;;
 	*.tar.xz) _stripped_prefix="${archivename#*_}"
 		board="${_stripped_prefix%.tar.xz}" ;;
-	*)
-		err "'$archive': could not detect board type"
+	*) err "'$archive': could not detect board type"
 	esac; :
 }
 
