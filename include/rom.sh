@@ -65,13 +65,9 @@ check_coreboot_util()
 	utilmode="" && [ -n "$mode" ] && utilmode="clean"
 	x_ make -C "$utilsrcdir" $utilmode -j$XBMK_THREADS $makeargs
 	[ -n "$mode" ] && x_ rm -Rf "$utilelfdir" && return 0
-	[ -z "$mode" ] || return 0
-	[ -f "$utilelfdir/$1" ] && return 0
-
-	x_ mkdir -p "$utilelfdir"
-	x_ cp "$utilsrcdir/$1" "$utilelfdir"
-	[ "$1" = "cbfstool" ] || return 0
-	x_ cp "$utilsrcdir/rmodtool" "$utilelfdir"
+	[ ! -f "$utilelfdir/$1" ] && x_ mkdir -p "$utilelfdir" && \
+	    x_ cp "$utilsrcdir/$1" "$utilelfdir" && [ "$1" = "cbfstool" ] && \
+	    x_ cp "$utilsrcdir/rmodtool" "$utilelfdir"; :
 }
 
 mkcorebootbin()
