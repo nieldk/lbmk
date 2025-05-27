@@ -86,9 +86,7 @@ build_targets()
 		unset CROSS_COMPILE
 		export PATH="$xbmkpath"
 		[ "$x" = "list" ] && x_ ls -1 "config/$project" && \
-		    listfile="" && break
-
-		target="$x"
+		    listfile="" && break; target="$x"
 		printf "'make %s', '%s', '%s'\n" "$mode" "$project" "$target"
 		x_ handle_defconfig && [ -z "$mode" ] && x_ $postmake; :
 	done; :
