@@ -61,7 +61,7 @@ check_release()
 	*_src.tar.xz) err "'$archive' is a src archive, silly!" ;;
 	*.tar.xz) _stripped_prefix="${archivename#*_}"
 		board="${_stripped_prefix%.tar.xz}" ;;
-	*) err "'$archive': could not detect board type"
+	*) err "'$archive': could not detect board type" ;;
 	esac; :
 }
 
