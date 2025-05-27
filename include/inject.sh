@@ -38,7 +38,7 @@ inject()
 	esac
 	[ "$new_mac" = "keep" ] && new_mac=""
 
-	check_release
+	x_ e "$archive" f && check_release
 	check_target && patch_release
 
 	[ "$xchanged" = "y" ] && remktar
@@ -52,20 +52,14 @@ inject()
 check_release()
 {
 	[ -L "$archive" ] && err "'$archive' is a symlink"
-	e "$archive" f missing && err "'$archive' missing"
 
 	archivename="`basename "$archive"`" || err "Can't get '$archive' name"
-	[ -z "$archivename" ] && err "Can't determine archive name"
 
 	case "$archivename" in
-	*_src.tar.xz)
-		err "'$archive' is a src archive, silly!" ;;
-	grub_*|seagrub_*|custom_*|seauboot_*|seabios_withgrub_*)
-		err "'$archive' is a ROM image (it must be a tarball)" ;;
+	*_src.tar.xz) err "'$archive' is a src archive, silly!" ;;
 	*.tar.xz) _stripped_prefix="${archivename#*_}"
 		board="${_stripped_prefix%.tar.xz}" ;;
-	*)
-		err "'$archive': could not detect board type"
+	*) err "'$archive': could not detect board type" ;;
 	esac; :
 }
 
