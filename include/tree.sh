@@ -90,9 +90,7 @@ build_targets()
 
 		target="$x"
 		printf "'make %s', '%s', '%s'\n" "$mode" "$project" "$target"
-		x_ handle_defconfig
-
-		[ -n "$mode" ] || x_ $postmake
+		x_ handle_defconfig && [ -z "$mode" ] && x_ $postmake; :
 	done; :
 }
 
