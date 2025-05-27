@@ -4,8 +4,8 @@
 # Copyright (c) 2020-2025 Leah Rowe <leah@libreboot.org>
 # Copyright (c) 2025 Alper Nebi Yasak <alpernebiyasak@gmail.com>
 
-cbfstool="elf/cbfstool/default/cbfstool"
-rmodtool="elf/cbfstool/default/rmodtool"
+cbfstool="elf/coreboot/default/cbfstool"
+rmodtool="elf/coreboot/default/rmodtool"
 
 remkdir()
 {
@@ -53,12 +53,10 @@ setvars()
 	fi
 	val="$1"
 	shift 1
-	while true; do
-		[ $# -lt 1 ] && break
-		_setvars="$1=\"$val\"; $_setvars"
+	while [ $# -gt 0 ]; do
+		printf "%s=\"%s\"\n" "$1" "$val"
 		shift 1
 	done
-	printf "%s\n" "${_setvars% }"
 }
 
 setcfg()
@@ -71,11 +69,9 @@ setcfg()
 
 chkvars()
 {
-	while true; do
-		[ $# -lt 1 ] && break
+	while [ $# -gt 0 ]; do
 		eval "[ -n \"\${$1+x}\" ] || err \"$1 unset\""
-		eval "[ -n \"\$$1\" ] || err \"$1 unset\""
-		shift 1
+		eval "[ -n \"\$$1\" ] || err \"$1 unset\"; shift 1; :"
 	done; :
 }
 

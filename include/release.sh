@@ -22,13 +22,12 @@ release()
 	[ -e "$reldest" ] && \
 	    err "already exists: \"$reldest\""
 
-	vdir="$XBMK_CACHE/relpwd/${xbmktmp##*/}/$version"
+	vdir="$XBMK_CACHE/relpwd/${xbtmp##*/}/$version"
 	rsrc="$vdir/${relname}_src"
 
 	remkdir "$vdir"
 	x_ git clone . "$rsrc"
-	x_ cp ".version" "$rsrc/.version"
-	x_ cp ".versiondate" "$rsrc/.versiondate"
+	update_xbmkver "$rsrc"
 
 	prep_release src
 	prep_release tarball
