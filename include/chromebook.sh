@@ -22,7 +22,7 @@ mr_cbrevbase="38f5f7c48024d9fca4b6bbd88914423c34da709c" # 25.03 upstream base
 mr_cbtree="chromebook" # tree name in xbmk
 
 # NOTE: upstream for our purposes: https://github.com/tianocore/edk2.git
-mr_edk2repo="https:/github.com/mrchromebox/edk2"
+mr_edk2repo="https://github.com/mrchromebox/edk2"
 mr_edk2branch="uefipayload_2502" # branch in mrchromebox
 mr_edk2rev="feaf6b976b7cc72a18ed364f273751c943a9e7d0" # relative to base
 mr_edk2revbase="fbe0805b2091393406952e84724188f8c1941837" # 2025.02 upstream
