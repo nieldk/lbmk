@@ -74,7 +74,12 @@ prep_mr()
 	mr_tree="$6"
 
 	x_ prep_mr_patch "$@"
-	x_ prep_mr_projectsconf "$@"
+
+	prep_mr_file "config/$1/$6/target.cfg" \
+	    "$spdx" \
+	    "" \
+	    "tree=\"$6\"" \
+	    "rev=\"$5\""
 }
 
 prep_mr_patch()
@@ -96,17 +101,6 @@ prep_mr_patch()
 	rmdir "$mx_patchdir" 1>/dev/null 2>/dev/null || :
 
 	x_ rm -Rf "$mr_tmpclone"
-}
-
-prep_mr_projectsconf()
-{
-	# prep the actual tree config, after the patches were done
-
-	prep_mr_file "config/$1/$6/target.cfg" \
-	    "$spdx" \
-	    "" \
-	    "tree=\"$6\"" \
-	    "rev=\"$5\""
 }
 
 prep_mr_file()
